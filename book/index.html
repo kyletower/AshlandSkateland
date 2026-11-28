@@ -143,6 +143,32 @@
         font-size: 0.9rem;
         margin-bottom: 1rem;
       }
+      .card-header {
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      .card-header h3 {
+        margin-bottom: 0;
+      }
+      .deposit-tag {
+        font-size: 0.85rem;
+        color: var(--neon-cyan);
+        text-transform: uppercase;
+        font-weight: bold;
+      }
+      ul.feature-list {
+        list-style: none;
+        margin: 1rem 0;
+      }
+      ul.feature-list li {
+        padding: 0.3rem 0;
+        color: var(--text-muted);
+      }
+      ul.feature-list li::before {
+        content: "✓ ";
+        color: var(--neon-cyan);
+      }
 
       .btn {
         display: inline-block;
@@ -425,47 +451,106 @@
         <div class="grid-2">
           <div class="card">
             <div>
-              <h3>Public Birthday Party</h3>
+              <div class="card-header">
+                <h3>Public Birthday Party</h3>
+              </div>
               <div class="price">$200</div>
-              <p class="desc">
-                During any Public Skate session. Includes 10 guests (admission,
-                skate rental, drinks, popcorn). $13 per additional guest.
-              </p>
+              <div class="deposit-tag">
+                50% Non-Refundable Deposit Required to Reserve
+              </div>
+              <ul class="feature-list">
+                <li>Includes the birthday celebrant plus 9 guests (10 total guests)</li>
+                <li>Reserved table for the session</li>
+                <li>Admission, skate rental, and soda per child guest</li>
+                <li>A bucket of popcorn 🍿</li>
+                <li>Non-Skating Parents &amp; Grandparents admitted free</li>
+                <li>Birthday song and announcement</li>
+                <li>Each additional guest beyond 10: $13</li>
+                <li>Maximum of 20 total guests (skating and non-skating guests)</li>
+                <li>
+                  You may bring cake and ice cream but no other outside food or
+                  drinks are permitted.
+                </li>
+              </ul>
             </div>
             <button class="btn" data-package="public_birthday" data-category="public">Select &amp; Check Availability</button>
           </div>
           <div class="card">
             <div>
-              <h3>Private Birthday Party</h3>
+              <div class="card-header">
+                <h3>Private Birthday Party</h3>
+              </div>
               <div class="price">$275</div>
-              <p class="desc">
-                1.5 hours, exclusive use of the rink. Includes 10 guests + pizza +
-                a pitcher of soda. $17 per additional guest; +$75 for 30 extra minutes.
-              </p>
+              <div class="deposit-tag">
+                50% Non-Refundable Deposit Required to Reserve
+              </div>
+              <ul class="feature-list">
+                <li>Includes the birthday celebrant plus 9 guests (10 total guests)</li>
+                <li>Exclusive use of the rink</li>
+                <li>Admission, skate rental, a slice of pizza, and soda per child guest</li>
+                <li>A bucket of popcorn 🍿</li>
+                <li>Non-Skating Parents &amp; Grandparents admitted free</li>
+                <li>Private party is 1.5 hours; each additional 30 minutes is $75</li>
+                <li>Each additional guest beyond 10: $17</li>
+                <li>Maximum of 60 total guests</li>
+                <li>
+                  You may bring cake and ice cream but no other outside food or
+                  drinks are permitted.
+                </li>
+              </ul>
             </div>
             <button class="btn" data-package="private_birthday" data-category="private">Select &amp; Check Availability</button>
           </div>
           <div class="card">
             <div>
-              <h3>Private Facility Rental</h3>
+              <div class="card-header">
+                <h3>Reserve the Entire Building for 2 Hours</h3>
+              </div>
               <div class="price">From $400</div>
-              <p class="desc">
-                2 hours, the whole building to yourselves. Price covers admission;
-                skate rental is extra. Final pricing depends on guest count — our
-                staff will follow up to confirm.
-              </p>
+              <div class="deposit-tag">
+                50% Non-Refundable Deposit Required to Reserve
+              </div>
+              <ul class="feature-list">
+                <li>
+                  Ideal for birthday parties, family reunions, end-of-season
+                  sports banquets, churches, youth groups, corporate outings,
+                  and other private groups
+                </li>
+                <li>
+                  Pricing depends on guest count (25–700 guests); staff will
+                  follow up to confirm your rate
+                </li>
+                <li>
+                  Price covers admission; skate rental and food are not included
+                </li>
+                <li>
+                  Outside food and drinks, including food trucks, are permitted
+                </li>
+              </ul>
             </div>
             <button class="btn" data-package="private_facility_rental" data-category="private">Select &amp; Check Availability</button>
           </div>
           <div class="card">
             <div>
-              <h3>Private Fundraiser</h3>
+              <div class="card-header">
+                <h3>Raise Funds for Your Group</h3>
+              </div>
               <div class="price">$375</div>
-              <p class="desc">
-                2 hours, skate rental extra. For school PTAs, scout troops, and
-                local non-profits. Our staff will follow up to finalize admission
-                pricing and payout details.
-              </p>
+              <ul class="feature-list">
+                <li>
+                  Ideal for school PTAs, Boy Scout and Girl Scout troops,
+                  American Heritage Girls, youth sports leagues, and other
+                  non-profits
+                </li>
+                <li>
+                  Your group raises 80% of admission revenue above the $375
+                  building rental fee
+                </li>
+                <li>
+                  Set your admission price; skate rental and food are not
+                  included
+                </li>
+              </ul>
             </div>
             <button class="btn" data-package="private_fundraiser" data-category="private">Select &amp; Check Availability</button>
           </div>
