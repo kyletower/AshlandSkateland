@@ -597,55 +597,8 @@
               <th>Admission</th>
             </tr>
           </thead>
-          <tbody>
-            <tr class="day-end" data-day="0">
-              <td class="day-label"><strong>Sunday</strong></td>
-              <td>Public Skate (2:00pm – 4:30pm)</td>
-              <td>$10</td>
-            </tr>
-            <tr class="day-end" data-day="1">
-              <td class="day-label"><strong>Monday</strong></td>
-              <td>Adult Skate, 18+ Only (7:30pm – 10:00pm)</td>
-              <td>$10</td>
-            </tr>
-            <tr class="day-end" data-day="2">
-              <td class="day-label"><strong>Tuesday</strong></td>
-              <td><a href="/book/" class="btn">Book Your Private Event</a></td>
-              <td>—</td>
-            </tr>
-            <tr class="day-end" data-day="3">
-              <td class="day-label"><strong>Wednesday</strong></td>
-              <td><a href="/book/" class="btn">Book Your Private Event</a></td>
-              <td>—</td>
-            </tr>
-
-            <tr data-day="4">
-              <td rowspan="2" class="day-label"><strong>Thursday</strong></td>
-              <td>Public Skate (10:00am – 12:00pm)</td>
-              <td>$8</td>
-            </tr>
-            <tr class="day-end" data-day="4">
-              <td>Christian Music Skate (7:00pm – 9:00pm)</td>
-              <td>$8</td>
-            </tr>
-            <tr class="day-end" data-day="5">
-              <td class="day-label"><strong>Friday</strong></td>
-              <td>Public Skate (8:00pm – 10:30pm)</td>
-              <td>$11</td>
-            </tr>
-            <tr data-day="6">
-              <td rowspan="3" class="day-label"><strong>Saturday</strong></td>
-              <td>Public Skate (10:30am – 12:30pm)</td>
-              <td>$9</td>
-            </tr>
-            <tr data-day="6">
-              <td>Public Skate (2:00pm – 4:30pm)</td>
-              <td>$10</td>
-            </tr>
-            <tr class="day-end" data-day="6">
-              <td>Public Skate (8:00pm – 10:30pm)</td>
-              <td>$11</td>
-            </tr>
+          <tbody id="schedule-body">
+            <!-- Rendered by renderScheduleTable() from SKATE_SCHEDULE (see /schedule-data.js) for the current week -->
           </tbody>
         </table>
       </section>
@@ -1028,23 +981,20 @@
       <p>&copy; 2026 Ashland Skateland. All Rights Reserved.</p>
     </footer>
 
+    <script src="/schedule-data.js"></script>
     <script>
-      // Mirrors the Public Skate Schedule table above — update both if hours change.
-      var SCHEDULE = [
-        [{ start: "14:00", end: "16:30", price: 10 }], // Sunday — Public Skate
-        [{ start: "19:30", end: "22:00", price: 10 }], // Monday — Adult Skate (18+)
-        [], // Tuesday — private events
-        [], // Wednesday — private events
-        [
-          { start: "10:00", end: "12:00", price: 8 },
-          { start: "19:00", end: "21:00", price: 8 },
-        ], // Thursday — Public Skate, Christian Music Skate
-        [{ start: "20:00", end: "22:30", price: 11 }], // Friday — Public Skate
-        [
-          { start: "10:30", end: "12:30", price: 9 },
-          { start: "14:00", end: "16:30", price: 10 },
-          { start: "20:00", end: "22:30", price: 11 },
-        ], // Saturday
+      // The recurring weekly schedule + all date overrides come from
+      // SKATE_SCHEDULE (see /schedule-data.js), shared with /calendar/ — the
+      // "next session" countdown and the admission table below are both
+      // rendered from it so neither can drift out of sync with the calendar.
+      var DOW_NAMES = [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
       ];
 
       function pad(n) {
@@ -1083,36 +1033,26 @@
       }
 
       function findSession(now) {
-        var todaySessions = SCHEDULE[now.getDay()];
-        for (var i = 0; i < todaySessions.length; i++) {
-          var s = todaySessions[i];
-          var start = atTime(now, s.start);
-          var end = atTime(now, s.end);
-          if (now >= start && now < end) {
-            return {
-              type: "open",
-              session: s,
-              start: start,
-              end: end,
-              dayOffset: 0,
-            };
-          }
-        }
         for (var offset = 0; offset <= 7; offset++) {
           var d = new Date(now);
           d.setDate(d.getDate() + offset);
-          var sessions = SCHEDULE[d.getDay()];
+          var info = SKATE_SCHEDULE.sessionsForDate(
+            d.getFullYear(),
+            d.getMonth(),
+            d.getDate(),
+          );
+          if (info.closed) continue;
+          var sessions = info.sessions || [];
           for (var j = 0; j < sessions.length; j++) {
             var sess = sessions[j];
-            var sessStart = atTime(d, sess.start);
-            if (sessStart > now) {
-              return {
-                type: "upcoming",
-                session: sess,
-                start: sessStart,
-                end: atTime(d, sess.end),
-                dayOffset: offset,
-              };
+            if (sess.price == null) continue; // non-admission entries (e.g. a private rental shown for staff) aren't a public session
+            var start = atTime(d, sess.start);
+            var end = atTime(d, sess.end);
+            if (offset === 0 && now >= start && now < end) {
+              return { type: "open", session: sess, start: start, end: end, dayOffset: 0 };
+            }
+            if (start > now) {
+              return { type: "upcoming", session: sess, start: start, end: end, dayOffset: offset };
             }
           }
         }
@@ -1151,13 +1091,91 @@
       }
 
       function highlightCurrentDay() {
-        var today = new Date().getDay();
+        var today = new Date();
+        var todayKey = SKATE_SCHEDULE.dateKey(
+          today.getFullYear(),
+          today.getMonth(),
+          today.getDate(),
+        );
         document.querySelectorAll("#schedule tbody tr").forEach(function (row) {
-          var isToday = Number(row.getAttribute("data-day")) === today;
-          row.classList.toggle("current-day", isToday);
+          row.classList.toggle("current-day", row.getAttribute("data-date") === todayKey);
         });
       }
 
+      function formatTime12FromHHMM(hhmm) {
+        var parts = hhmm.split(":").map(Number);
+        var h = parts[0];
+        var m = parts[1];
+        var ampm = h >= 12 ? "pm" : "am";
+        h = h % 12;
+        if (h === 0) h = 12;
+        return h + ":" + pad(m) + ampm;
+      }
+
+      /**
+       * Renders the admission table for the current calendar week (Sun-Sat
+       * containing today), pulling each day's sessions from SKATE_SCHEDULE —
+       * so a holiday override (extra session, price change, closure) shows up
+       * here automatically instead of this table silently showing the generic
+       * recurring pattern while the calendar page shows something different.
+       */
+      function renderScheduleTable() {
+        var today = new Date();
+        var startOfWeek = new Date(today);
+        startOfWeek.setDate(today.getDate() - today.getDay());
+
+        var tbody = document.getElementById("schedule-body");
+        tbody.innerHTML = "";
+
+        for (var i = 0; i < 7; i++) {
+          var d = new Date(startOfWeek);
+          d.setDate(startOfWeek.getDate() + i);
+          var dayKey = SKATE_SCHEDULE.dateKey(d.getFullYear(), d.getMonth(), d.getDate());
+          var info = SKATE_SCHEDULE.sessionsForDate(d.getFullYear(), d.getMonth(), d.getDate());
+
+          if (info.closed) {
+            var closedRow = document.createElement("tr");
+            closedRow.className = "day-end";
+            closedRow.setAttribute("data-date", dayKey);
+            closedRow.innerHTML =
+              '<td class="day-label"><strong>' + DOW_NAMES[i] + "</strong></td>" +
+              "<td>" + (info.icon ? info.icon + " " : "") + info.reason + " — RINK CLOSED</td>" +
+              "<td>—</td>";
+            tbody.appendChild(closedRow);
+            continue;
+          }
+
+          var sessions = info.sessions || [];
+          if (sessions.length === 0) {
+            var emptyRow = document.createElement("tr");
+            emptyRow.className = "day-end";
+            emptyRow.setAttribute("data-date", dayKey);
+            emptyRow.innerHTML =
+              '<td class="day-label"><strong>' + DOW_NAMES[i] + "</strong></td>" +
+              '<td><a href="/book/" class="btn">Book Your Private Event</a></td>' +
+              "<td>—</td>";
+            tbody.appendChild(emptyRow);
+            continue;
+          }
+
+          sessions.forEach(function (s, idx) {
+            var row = document.createElement("tr");
+            if (idx === sessions.length - 1) row.className = "day-end";
+            row.setAttribute("data-date", dayKey);
+            var labelCell =
+              idx === 0
+                ? '<td rowspan="' + sessions.length + '" class="day-label"><strong>' + DOW_NAMES[i] + "</strong></td>"
+                : "";
+            row.innerHTML =
+              labelCell +
+              "<td>" + s.label + " (" + formatTime12FromHHMM(s.start) + " – " + formatTime12FromHHMM(s.end) + ")</td>" +
+              "<td>" + (s.price != null ? "$" + s.price : "—") + "</td>";
+            tbody.appendChild(row);
+          });
+        }
+      }
+
+      renderScheduleTable();
       updateTodaySession();
       highlightCurrentDay();
       setInterval(function () {
