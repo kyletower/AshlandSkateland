@@ -589,25 +589,46 @@
           <label>Email (optional)
             <input type="email" id="f-customer-email" />
           </label>
-          <label id="field-guest-count-wrap">Estimated guest count
-            <input type="number" id="f-guest-count" min="1" required />
-          </label>
+          <div class="conditional-fields" id="fields-guest-count">
+            <label id="field-skater-guest-count-wrap">Estimated skater guest count
+              <input type="number" id="f-skater-guest-count" min="0" required />
+            </label>
+            <label id="field-non-skater-guest-count-wrap">Estimated non-skater guest count
+              <input type="number" id="f-non-skater-guest-count" min="0" required />
+            </label>
+          </div>
+          <p id="guest-count-promotion-note" class="full hidden" style="font-size: 0.8rem; color: var(--neon-cyan)"></p>
 
           <div class="conditional-fields" id="fields-birthday">
-            <label>Birthday child's name
+            <label>Birthday celebrant's name
               <input type="text" id="f-child-name" />
             </label>
-            <label>Birthday child's age (turning)
+            <label>Birthday celebrant's age (turning)
               <input type="number" id="f-child-age" min="0" />
             </label>
           </div>
 
-          <div class="conditional-fields" id="fields-private-birthday">
-            <label>Extra pizzas ($12.50 each)
-              <input type="number" id="f-pizza-qty" min="0" value="0" />
+          <div class="conditional-fields" id="fields-public-birthday">
+            <label>Extra cheese pizzas ($12.50 each)
+              <input type="number" id="f-pub-cheese-qty" min="0" value="0" />
+            </label>
+            <label>Extra pepperoni pizzas ($12.50 each)
+              <input type="number" id="f-pub-pepperoni-qty" min="0" value="0" />
             </label>
             <label>Extra soda pitchers ($5 each)
-              <input type="number" id="f-soda-qty" min="0" value="0" />
+              <input type="number" id="f-pub-soda-qty" min="0" value="0" />
+            </label>
+          </div>
+
+          <div class="conditional-fields" id="fields-private-birthday">
+            <label>Extra cheese pizzas ($12.50 each)
+              <input type="number" id="f-priv-cheese-qty" min="0" value="0" />
+            </label>
+            <label>Extra pepperoni pizzas ($12.50 each)
+              <input type="number" id="f-priv-pepperoni-qty" min="0" value="0" />
+            </label>
+            <label>Extra soda pitchers ($5 each)
+              <input type="number" id="f-priv-soda-qty" min="0" value="0" />
             </label>
             <label style="flex-direction: row; align-items: center; gap: 0.5rem">
               <input type="checkbox" id="f-extension" />
@@ -619,6 +640,15 @@
             <label class="full">Guest count tier
               <select id="f-rental-tier"></select>
             </label>
+            <label>Extra cheese pizzas ($12.50 each)
+              <input type="number" id="f-rental-cheese-qty" min="0" value="0" />
+            </label>
+            <label>Extra pepperoni pizzas ($12.50 each)
+              <input type="number" id="f-rental-pepperoni-qty" min="0" value="0" />
+            </label>
+            <label>Extra soda pitchers ($5 each)
+              <input type="number" id="f-rental-soda-qty" min="0" value="0" />
+            </label>
           </div>
 
           <div class="conditional-fields" id="fields-fundraiser">
@@ -629,8 +659,23 @@
               <input type="number" id="f-admission-price" min="0" />
             </label>
             <p class="full" style="font-size: 0.8rem; color: var(--text-muted)">
-              We'll follow up to confirm the check-recipient details for your funds raised.
+              Checks from funds raised will be written to the recipient below.
             </p>
+            <label>Check recipient: first and last name (or organization name, if the check should be written to an organization)
+              <input type="text" id="f-check-payee" />
+            </label>
+            <label>Check recipient phone number
+              <input type="tel" id="f-check-phone" />
+            </label>
+            <label>Check recipient email
+              <input type="email" id="f-check-email" />
+            </label>
+            <label class="full">Check recipient mailing address
+              <input type="text" id="f-check-address" />
+            </label>
+            <label class="full">List anyone you plan to admit free of charge (non-skating parents, teachers, specific individuals, etc.)
+              <textarea id="f-free-admit-list" rows="2"></textarea>
+            </label>
           </div>
 
           <label class="full">Anything else we should know? (optional)
@@ -857,8 +902,71 @@
       }
 
       // ---------- Step 3: form ----------
+      var PUBLIC_BIRTHDAY_MAX_GUESTS = 20;
+      var PRIVATE_BIRTHDAY_MAX_GUESTS = 60;
+
+      function currentGuestTotal() {
+        var skater = Number(document.getElementById("f-skater-guest-count").value) || 0;
+        var nonSkater = Number(document.getElementById("f-non-skater-guest-count").value) || 0;
+        return skater + nonSkater;
+      }
+
+      function rentalTierIndexForGuestCount(guestCount) {
+        var index = state.rentalTiers.findIndex(function (t) { return guestCount <= t.guests; });
+        return index === -1 ? state.rentalTiers.length - 1 : index;
+      }
+
+      function preselectRentalTier() {
+        var select = document.getElementById("f-rental-tier");
+        if (!select || state.rentalTiers.length === 0) return;
+        select.value = String(rentalTierIndexForGuestCount(currentGuestTotal()));
+      }
+
+      // A guest count over a package's cap must be resubmitted as the next package type
+      // up — public_birthday (20) -> private_birthday (60) -> private_facility_rental.
+      // Promoting out of "public" requires re-picking a time slot, since public and
+      // private sessions run on entirely different days/times; promoting from private
+      // birthday to facility rental keeps the already-picked slot, since both package
+      // types share the same "private" category slots.
+      function checkGuestCountPromotion() {
+        var note = document.getElementById("guest-count-promotion-note");
+        if (state.packageType === "public_birthday" && currentGuestTotal() > PUBLIC_BIRTHDAY_MAX_GUESTS) {
+          state.packageType = "private_birthday";
+          state.category = "private";
+          state.selectedDate = null;
+          state.selectedStart = null;
+          state.selectedEnd = null;
+          document.getElementById("step-2-subtitle").textContent =
+            "Showing upcoming private party slots — only one booking is allowed per slot.";
+          var step2ErrorEl = document.getElementById("step-2-error");
+          step2ErrorEl.textContent =
+            "Public Party Bookings are limited to " + PUBLIC_BIRTHDAY_MAX_GUESTS +
+            " total guests, so we've switched you to a Private Birthday Party. Please pick a private party date/time below.";
+          step2ErrorEl.classList.remove("hidden");
+          renderCalendarMonth();
+          showStep(2);
+          return;
+        }
+        if (state.packageType === "private_birthday" && currentGuestTotal() > PRIVATE_BIRTHDAY_MAX_GUESTS) {
+          state.packageType = "private_facility_rental";
+          note.textContent =
+            "Private Party Bookings are limited to " + PRIVATE_BIRTHDAY_MAX_GUESTS +
+            " total guests, so we've switched you to a Private Facility Rental. Please confirm the guest-count tier below.";
+          note.classList.remove("hidden");
+          prepareStep3();
+          preselectRentalTier();
+          return;
+        }
+        note.classList.add("hidden");
+      }
+
+      ["f-skater-guest-count", "f-non-skater-guest-count"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", checkGuestCountPromotion);
+      });
+
       function prepareStep3() {
         document.getElementById("form-error").classList.add("hidden");
+        document.getElementById("guest-count-promotion-note").classList.add("hidden");
         document.getElementById("selected-slot-banner").innerHTML =
           "<strong>" + PACKAGE_LABELS[state.packageType] + "</strong> on <strong>" +
           new Date(state.selectedDate + "T00:00:00").toLocaleDateString("en-US", {
@@ -867,25 +975,27 @@
           "</strong>, " + formatTime12(state.selectedStart) + "–" + formatTime12(state.selectedEnd);
 
         var isBirthday = state.packageType === "public_birthday" || state.packageType === "private_birthday";
+        var isRental = state.packageType === "private_facility_rental";
         document.getElementById("fields-birthday").classList.toggle("hidden", !isBirthday);
+        document.getElementById("fields-public-birthday").classList.toggle(
+          "hidden",
+          state.packageType !== "public_birthday"
+        );
         document.getElementById("fields-private-birthday").classList.toggle(
           "hidden",
           state.packageType !== "private_birthday"
         );
-        document.getElementById("fields-rental").classList.toggle(
-          "hidden",
-          state.packageType !== "private_facility_rental"
-        );
+        document.getElementById("fields-rental").classList.toggle("hidden", !isRental);
         document.getElementById("fields-fundraiser").classList.toggle(
           "hidden",
           state.packageType !== "private_fundraiser"
         );
 
         // Facility rental's guest count comes from the tier dropdown instead —
-        // hide the generic field so it isn't a redundant/confusing required input.
-        var isRental = state.packageType === "private_facility_rental";
-        document.getElementById("field-guest-count-wrap").classList.toggle("hidden", isRental);
-        document.getElementById("f-guest-count").required = !isRental;
+        // hide the generic fields so they aren't a redundant/confusing required input.
+        document.getElementById("fields-guest-count").classList.toggle("hidden", isRental);
+        document.getElementById("f-skater-guest-count").required = !isRental;
+        document.getElementById("f-non-skater-guest-count").required = !isRental;
       }
 
       function loadRentalTiers() {
@@ -896,7 +1006,7 @@
             var select = document.getElementById("f-rental-tier");
             select.innerHTML = state.rentalTiers
               .map(function (t, i) {
-                return "<option value=\"" + i + "\">Up to " + t.guests + " guests — $" + t.rate + " (deposit $" + t.deposit + ")</option>";
+                return "<option value=\"" + i + "\">Up to " + t.guests + " guests — $" + t.rate.toFixed(2) + " (deposit $" + t.deposit.toFixed(2) + ")</option>";
               })
               .join("");
           })
@@ -919,7 +1029,8 @@
           customerName: document.getElementById("f-customer-name").value,
           customerPhone: document.getElementById("f-customer-phone").value,
           customerEmail: document.getElementById("f-customer-email").value || undefined,
-          guestCount: Number(document.getElementById("f-guest-count").value),
+          skaterGuestCount: Number(document.getElementById("f-skater-guest-count").value || 0),
+          nonSkaterGuestCount: Number(document.getElementById("f-non-skater-guest-count").value || 0),
           specialRequests: document.getElementById("f-special-requests").value || undefined,
         };
 
@@ -928,22 +1039,39 @@
           var age = document.getElementById("f-child-age").value;
           body.birthdayChildAge = age ? Number(age) : undefined;
         }
+        if (state.packageType === "public_birthday") {
+          body.cheesePizzaQty = Number(document.getElementById("f-pub-cheese-qty").value || 0);
+          body.pepperoniPizzaQty = Number(document.getElementById("f-pub-pepperoni-qty").value || 0);
+          body.sodaQty = Number(document.getElementById("f-pub-soda-qty").value || 0);
+        }
         if (state.packageType === "private_birthday") {
-          body.pizzaQty = Number(document.getElementById("f-pizza-qty").value || 0);
-          body.sodaQty = Number(document.getElementById("f-soda-qty").value || 0);
+          body.cheesePizzaQty = Number(document.getElementById("f-priv-cheese-qty").value || 0);
+          body.pepperoniPizzaQty = Number(document.getElementById("f-priv-pepperoni-qty").value || 0);
+          body.sodaQty = Number(document.getElementById("f-priv-soda-qty").value || 0);
           body.extension30Min = document.getElementById("f-extension").checked;
         }
         if (state.packageType === "private_facility_rental") {
           var tierIndex = Number(document.getElementById("f-rental-tier").value || 0);
           body.rentalTierIndex = tierIndex;
           if (state.rentalTiers[tierIndex]) {
-            body.guestCount = state.rentalTiers[tierIndex].guests;
+            // Facility rental is priced by tier, not a per-guest-type split, so the
+            // tier's own guest ceiling is sent as the (all-skater) guest count.
+            body.skaterGuestCount = state.rentalTiers[tierIndex].guests;
+            body.nonSkaterGuestCount = 0;
           }
+          body.cheesePizzaQty = Number(document.getElementById("f-rental-cheese-qty").value || 0);
+          body.pepperoniPizzaQty = Number(document.getElementById("f-rental-pepperoni-qty").value || 0);
+          body.sodaQty = Number(document.getElementById("f-rental-soda-qty").value || 0);
         }
         if (state.packageType === "private_fundraiser") {
           body.organizationName = document.getElementById("f-org-name").value || undefined;
           var price = document.getElementById("f-admission-price").value;
           body.fundraiserAdmissionPrice = price ? Number(price) : undefined;
+          body.fundraiserCheckPayeeName = document.getElementById("f-check-payee").value || undefined;
+          body.fundraiserCheckPhone = document.getElementById("f-check-phone").value || undefined;
+          body.fundraiserCheckEmail = document.getElementById("f-check-email").value || undefined;
+          body.fundraiserCheckAddress = document.getElementById("f-check-address").value || undefined;
+          body.fundraiserFreeAdmitList = document.getElementById("f-free-admit-list").value || undefined;
         }
 
         var submitBtn = document.getElementById("submit-btn");
