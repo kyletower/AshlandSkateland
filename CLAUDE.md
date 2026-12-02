@@ -12,7 +12,8 @@ There's no build or dev server tooling configured. Open the HTML files directly 
 
 ## Structure
 
-- `index.html` — home page: hero, public skate schedule, party packages, private rentals, fundraiser calculator, lessons, reviews, contact/map.
+- `index.html` — home page: hero, public skate schedule, party packages, private rentals, fundraiser calculator, a short Learn to Skate teaser linking to `/learn-to-skate/`, reviews, contact/map.
+- `learn-to-skate/index.html` — dedicated SEO landing page for the Saturday morning skate-lesson program: full 6-level schedule (two parallel tracks), coach bios, FAQ, and JSON-LD (`SportsActivityLocation`, `Course`, `FAQPage`). The homepage's own Learn to Skate section (`#classes`) is intentionally just a teaser now — this page is the source of truth for lesson pricing/schedule/level details, keep them in sync if either changes.
 - `calendar/index.html` — data-driven monthly skate calendar rendered client-side from a `CALENDAR`/`WEEKLY_SCHEDULE`/`OVERRIDES` config in its inline `<script>` (see below). Includes a print stylesheet and a "Print / Save as PDF" button so staff can produce a printable monthly calendar without any build step.
 - `book/index.html` — the party booking widget (package selection → live availability → form → submit). Unlike every other page in this repo, it's **not self-contained** — it calls a separate backend (`ashlandskateland-booking-api`, its own repo) over `fetch()` for live availability, rental-tier pricing, and booking submission. The backend's base URL is the `API_BASE_URL` constant at the top of this page's inline `<script>`; update it there if the backend's deployment domain ever changes. If the backend is unreachable, the page degrades gracefully to a "call or text us" message rather than breaking.
 - `menu/index.html` — snack bar menu with an allergen legend.

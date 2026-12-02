@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learn to Roller Skate in Ashland & Richmond, VA | Ashland Skateland</title>
+    <meta
+      name="description"
+      content="Saturday morning drop-in roller skating lessons for all ages in Ashland, VA. $15/lesson (cash/check), 6 progressive levels, USARS-certified coaches. Rental skates & public session included."
+    />
+    <link rel="canonical" href="https://ashlandskateland.com/learn-to-skate/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Learn to Roller Skate in Ashland & Richmond, VA | Ashland Skateland" />
+    <meta
+      property="og:description"
+      content="Saturday morning drop-in roller skating lessons for all ages in Ashland, VA. $15/lesson (cash/check), 6 progressive levels, USARS-certified coaches. Rental skates & public session included."
+    />
+    <meta property="og:url" content="https://ashlandskateland.com/learn-to-skate/" />
+    <meta property="og:image" content="https://ashlandskateland.com/assets/coaches-group.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SportsActivityLocation",
+        "name": "Ashland Skateland",
+        "image": "https://ashlandskateland.com/assets/coaches-group.jpg",
+        "telephone": "+1-804-798-6550",
+        "email": "AshlandSkateland@gmail.com",
+        "url": "https://ashlandskateland.com/learn-to-skate/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "516 N. Washington Hwy",
+          "addressLocality": "Ashland",
+          "addressRegion": "VA",
+          "postalCode": "23005",
+          "addressCountry": "US"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        "name": "Learn to Roller Skate Program",
+        "description": "Six progressive levels of Saturday morning roller skating lessons at Ashland Skateland, from first-time beginners through Gold Medalist competitive prep. Drop-in, no advance registration required.",
+        "provider": {
+          "@type": "Organization",
+          "name": "Ashland Skateland",
+          "sameAs": "https://ashlandskateland.com"
+        },
+        "hasCourseInstance": {
+          "@type": "CourseInstance",
+          "courseMode": "Onsite",
+          "courseSchedule": {
+            "@type": "Schedule",
+            "repeatFrequency": "P1W",
+            "byDay": "https://schema.org/Saturday"
+          },
+          "location": {
+            "@type": "Place",
+            "name": "Ashland Skateland",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "516 N. Washington Hwy",
+              "addressLocality": "Ashland",
+              "addressRegion": "VA",
+              "postalCode": "23005",
+              "addressCountry": "US"
+            }
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "15",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          }
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need to register in advance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, it's drop-in only — just show up Saturday morning and pay $15 cash or check."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are skate rentals included?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Rental skates and the 10:30 AM – 12:30 PM public skate session are included with every lesson — a $14 value."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What ages and skate types are allowed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All ages are welcome, and both quad and inline skates are allowed. Helmets and wrist guards are optional."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which level should I start in?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Beginners start in Level 1. Level 2 requires being able to skate backward. Levels 3 through 6 require a coach evaluation."
+            }
+          }
+        ]
+      }
+    </script>
+
+    <style>
+      :root {
+        --bg-black-magic: #1b1b1b;
+        --card-bg: #262626;
+        --text-main: #f0f0f0;
+        --text-muted: #aaaaaa;
+        --neon-cyan: #3ff0ff;
+        --neon-pink: #d6336c;
+        --border-color: #333333;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background-color: var(--bg-black-magic);
+        color: var(--text-main);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        line-height: 1.5;
+      }
+
+      header {
+        text-align: center;
+        padding: 1rem;
+        border-bottom: 3px solid var(--neon-pink);
+      }
+      .brand {
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        text-shadow:
+          0 0 6px var(--neon-cyan),
+          0 0 16px var(--neon-pink);
+      }
+      header .brand {
+        font-size: clamp(1.25rem, 5vw, 1.75rem);
+      }
+      .back-nav {
+        margin-top: 0.5rem;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+      }
+      .back-nav a {
+        color: var(--neon-cyan);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      .back-nav a:hover {
+        text-decoration: underline;
+      }
+
+      main {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 4rem;
+      }
+
+      h1 {
+        font-size: clamp(1.8rem, 5vw, 2.6rem);
+        text-transform: uppercase;
+        text-shadow: 0 0 10px rgba(214, 51, 108, 0.4);
+        margin-bottom: 1rem;
+      }
+
+      .lede {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        max-width: 760px;
+        margin-bottom: 1rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+        text-transform: uppercase;
+        margin: 3rem 0 1.5rem;
+        position: relative;
+        display: inline-block;
+      }
+      .section-title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -0.4rem;
+        width: 60%;
+        height: 3px;
+        background: var(--neon-cyan);
+      }
+      .track-intro {
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+        max-width: 760px;
+      }
+
+      .card {
+        background-color: var(--card-bg);
+        border-radius: 8px;
+        padding: 1.5rem;
+        border: 1px solid var(--border-color);
+      }
+      .card-header {
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      .card-header h3 {
+        color: var(--neon-pink);
+        font-size: 1.3rem;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.5rem;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: var(--neon-pink);
+        color: #fff;
+        padding: 0.75rem 1.5rem;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+        text-transform: uppercase;
+      }
+      .btn:hover {
+        background-color: #b02a5a;
+      }
+
+      /* Level badges */
+      .medal-item {
+        text-align: center;
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 1.5rem 1rem;
+      }
+      .medal-badge {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 0.75rem;
+        font-weight: 900;
+        font-size: 1.4rem;
+        color: #1b1b1b;
+      }
+      .medal-badge.level-1 {
+        background: linear-gradient(135deg, #8fd9e8, #3ff0ff);
+      }
+      .medal-badge.level-2 {
+        background: linear-gradient(135deg, #5fc2d6, #1aa8bf);
+      }
+      .medal-badge.level-3 {
+        background: linear-gradient(135deg, #3f9bb0, #0d7488);
+      }
+      .medal-badge.bronze {
+        background: linear-gradient(135deg, #e3a66f, #a9672f);
+      }
+      .medal-badge.silver {
+        background: linear-gradient(135deg, #f0f0f0, #a8a8a8);
+      }
+      .medal-badge.gold {
+        background: linear-gradient(135deg, #ffe08a, #d4af37);
+      }
+      .medal-item h4 {
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.25rem;
+      }
+      .medal-time {
+        color: var(--neon-cyan);
+        font-weight: bold;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+      }
+      .medal-prereq {
+        font-size: 0.8rem;
+        color: var(--neon-pink);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+      .medal-desc {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin-bottom: 0.5rem;
+      }
+      .medal-skills {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        text-align: left;
+      }
+      .medal-skills strong {
+        color: var(--text-main);
+        display: block;
+        margin-bottom: 0.2rem;
+      }
+
+      .coach-photo {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        display: block;
+      }
+      .coach-caption {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        margin: 0.5rem 0 1.5rem;
+      }
+      .coach-card h4 {
+        color: var(--neon-pink);
+        margin-bottom: 0.25rem;
+      }
+      .coach-card .coach-title {
+        color: var(--neon-cyan);
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        margin-bottom: 0.75rem;
+        display: block;
+      }
+      .coach-card p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+      .footer-note {
+        margin-top: 1.5rem;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        font-style: italic;
+      }
+
+      dl.faq dt {
+        font-weight: 700;
+        margin-top: 1.25rem;
+        color: var(--neon-pink);
+      }
+      dl.faq dd {
+        margin-top: 0.35rem;
+        color: var(--text-muted);
+      }
+
+      .cta-block {
+        margin-top: 3rem;
+        text-align: center;
+        padding: 2rem 1rem;
+        border-top: 1px dashed var(--border-color);
+      }
+      .cta-block p {
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="brand">Ashland Skateland</span>
+      <nav class="back-nav">
+        <a href="/">&larr; Home</a>
+        <a href="/book/">Book a Party</a>
+        <a href="/menu/">Menu</a>
+        <a href="/calendar/">Calendar</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Learn to Roller Skate at Ashland Skateland</h1>
+      <p class="lede">
+        Looking for roller skating lessons near you? Ashland Skateland's Saturday morning Learn to Skate program
+        offers six progressive levels designed to welcome skaters of all ages and abilities. Skaters progress at
+        their own pace — whether building recreational confidence or following a pathway to our competitive Ashland
+        Figure Skating Team. Just a short drive from Richmond, VA, our roller skating classes welcome families from
+        across the region who want to learn to roller skate in a friendly, structured setting.
+      </p>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Pricing &amp; Getting Started</h3>
+        </div>
+        <p style="color: var(--neon-cyan); font-size: 1.3rem; font-weight: bold; margin-bottom: 0.75rem">
+          $15 per lesson (Cash or Check Only)
+        </p>
+        <p style="margin-bottom: 0.75rem">
+          No monthly commitment required — pay as you go for maximum flexibility. No advance registration needed
+          for our skating lessons in Ashland, VA: skaters simply show up Saturday morning and pick up right where
+          they left off.
+        </p>
+        <p style="margin-bottom: 0.75rem">
+          <strong style="color: var(--text-main)">Included with every lesson (a $14 value):</strong> rental skates
+          ($5) and the 10:30 AM&ndash;12:30 PM Saturday public skate session ($9).
+        </p>
+        <p>
+          <strong style="color: var(--text-main)">Open to all ages</strong> — both quad and inline skates are
+          welcome, and helmets/wrist guards are optional (not required).
+        </p>
+      </div>
+
+      <h2 class="section-title">Track 1: Recreational Foundations (Levels 1&ndash;3)</h2>
+      <p class="track-intro">
+        Levels 1 through 3 run at the same time each Saturday as Track 2, in separate coached groups — so skaters at
+        every stage can move through the same morning session without waiting on each other.
+      </p>
+      <div class="grid-3">
+        <div class="medal-item">
+          <div class="medal-badge level-1">1</div>
+          <h4>Level 1 &middot; Beginner</h4>
+          <div class="medal-time">Saturdays, 10:00&ndash;10:30 AM</div>
+          <p class="medal-desc">
+            Perfect for skaters with little or no skating experience, or those reviewing basics.
+          </p>
+          <div class="medal-skills">
+            <strong>Skills:</strong>
+            Forward Skating, Forward Scissors, Backward Scissors, Hug Your Knees, Stopping
+          </div>
+        </div>
+        <div class="medal-item">
+          <div class="medal-badge level-2">2</div>
+          <h4>Level 2 &middot; Intermediate</h4>
+          <div class="medal-time">Saturdays, 9:30&ndash;10:00 AM</div>
+          <p class="medal-prereq">Prerequisite: Must be able to skate backward.</p>
+          <div class="medal-skills">
+            <strong>Skills:</strong>
+            Shoot the Duck, Mohawks, Front Crossovers, One-Foot Balance, Scooter Pushes, Backward Stopping, Bunny
+            Hop, Two-Foot Spin
+          </div>
+        </div>
+        <div class="medal-item">
+          <div class="medal-badge level-3">3</div>
+          <h4>Level 3 &middot; Advanced</h4>
+          <div class="medal-time">Saturdays, 9:00&ndash;9:30 AM</div>
+          <p class="medal-prereq">Prerequisite: Coach evaluation required for Levels 3&ndash;6.</p>
+          <p class="medal-desc">Develops greater control, balance, and coordination.</p>
+          <div class="medal-skills">
+            <strong>Skills:</strong>
+            Backward Crossovers, Continuous Mohawks, Arabesque, Half-Turn Jumps, Beginning Spins, Three Turns
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Track 2: Medalist &amp; Competitive Prep (Levels 4&ndash;6)</h2>
+      <p class="track-intro">
+        Levels 4 through 6 run in parallel with Track 1 at the same three Saturday time slots, in their own coached
+        group — these Richmond, VA-area roller skating classes prepare skaters for medal testing and competition.
+        Coach evaluation required for entry.
+      </p>
+      <div class="grid-3">
+        <div class="medal-item">
+          <div class="medal-badge bronze">B</div>
+          <h4>Level 4 &middot; Bronze Medalist</h4>
+          <div class="medal-time">Saturdays, 10:00&ndash;10:30 AM</div>
+          <p class="medal-desc">Focuses on half-turn jumps, upright spin variations, balance, and flexibility.</p>
+          <div class="medal-skills">
+            <strong>Skills:</strong>
+            Half-Turn Jumps, Upright Spins, Spread Eagle, Continuous Three Turns, Off-Skates Training
+          </div>
+        </div>
+        <div class="medal-item">
+          <div class="medal-badge silver">S</div>
+          <h4>Level 5 &middot; Silver Medalist</h4>
+          <div class="medal-time">Saturdays, 9:30&ndash;10:00 AM</div>
+          <p class="medal-desc">Advances into single-turn jumps, sit spins, control, and technical precision.</p>
+          <div class="medal-skills">
+            <strong>Skills:</strong>
+            Single-Turn Jumps, Sit Spins, Choctaws, Biellmann Position, Arabesque, Shoot the Duck, Ina Bauer,
+            Bracket Turns
+          </div>
+        </div>
+        <div class="medal-item">
+          <div class="medal-badge gold">G</div>
+          <h4>Level 6 &middot; Gold Medalist</h4>
+          <div class="medal-time">Saturdays, 9:00&ndash;9:30 AM</div>
+          <p class="medal-desc">
+            Our highest level, focusing on 1.5 to double-rotation jumps, camel spins, execution, and consistency.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Meet Our Coaches</h2>
+      <img
+        class="coach-photo"
+        src="../assets/coaches-group.jpg"
+        alt="Coach Becki, Coach Ari, and Coach Stephanie, Ashland Skateland's Saturday morning Learn to Skate coaches"
+        width="701"
+        height="561"
+        loading="lazy"
+      />
+      <p class="coach-caption">Left to right: Coach Becki, Coach Ari, Coach Stephanie</p>
+      <div class="grid-3">
+        <div class="card coach-card">
+          <h4>Coach Stephanie</h4>
+          <span class="coach-title">Head Coach</span>
+          <p>
+            Stephanie's skating journey began at age six in Saturday morning lessons and grew into 12 years of
+            competitive figure skating. She has coached at Ashland Skateland since 1990 — spending 36 years
+            developing generations of skaters from their first steps on the floor to local, national, and
+            international podiums. As Head Coach of the Ashland Figure Skating Team, she holds both USA Roller
+            Sports (USARS) and World Skate certifications. Her greatest reward is helping every skater build
+            confidence and discover how far their dedication can take them.
+          </p>
+        </div>
+        <div class="card coach-card">
+          <h4>Coach Becki</h4>
+          <span class="coach-title">&nbsp;</span>
+          <p>
+            With 16 years of coaching experience and a USARS coaching license, Becki is passionate about helping
+            skaters develop their skills, confidence, and love for the sport. A career highlight was traveling
+            internationally with her daughter as she represented Team USA in 2024 and 2025. Committed to
+            continuous growth, she constantly explores new techniques, drills, and training methods to help her
+            skaters reach their full potential.
+          </p>
+        </div>
+        <div class="card coach-card">
+          <h4>Coach Ari</h4>
+          <span class="coach-title">&nbsp;</span>
+          <p>
+            Ari started skating at age six right here at Ashland Skateland just to attend a friend's birthday
+            party — which sparked an 18-year competitive career. A multiple-time National Championship qualifier,
+            she completed the highest level of the figure skating test track by passing every figure test and
+            earning her Gold Medal. Today, she brings that same technical precision, honesty, and resilience to
+            coaching, meeting every skater where they are from first edges to competition prep.
+          </p>
+        </div>
+      </div>
+      <p class="footer-note">
+        Looking for private lessons or competitive training? Meet our full Ashland Figure Skating Team coaching
+        staff (coming soon).
+      </p>
+
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <dl class="faq">
+        <dt>Do I need to register in advance?</dt>
+        <dd>No, it's drop-in only — just show up Saturday morning and pay $15 cash or check.</dd>
+
+        <dt>Are skate rentals included?</dt>
+        <dd>
+          Yes. Rental skates and the 10:30 AM&ndash;12:30 PM public skate session are included with every lesson —
+          a $14 value.
+        </dd>
+
+        <dt>What ages and skate types are allowed?</dt>
+        <dd>All ages are welcome, and both quad and inline skates are allowed. Helmets and wrist guards are optional.</dd>
+
+        <dt>Which level should I start in?</dt>
+        <dd>
+          Beginners start in Level 1. Level 2 requires being able to skate backward. Levels 3 through 6 require a
+          coach evaluation.
+        </dd>
+      </dl>
+
+      <div class="cta-block">
+        <p>Ready to learn to roller skate? Just show up Saturday morning — no sign-up required.</p>
+        <a class="btn" href="tel:8047986550">Call 804-798-6550</a>
+      </div>
+    </main>
+  </body>
+</html>
