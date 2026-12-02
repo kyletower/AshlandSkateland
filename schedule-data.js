@@ -91,6 +91,35 @@ var SKATE_SCHEDULE = (function () {
     "2027-01-01": {
       sessions: [{ start: "12:30", end: "14:30", price: 10, label: "Public Skate" }],
     },
+
+    // Spring break 2027: added a midday public session on the days the rink
+    // is otherwise open as usual (Hanover County Public Schools' spring
+    // break week).
+    "2027-03-29": {
+      sessions: [
+        { start: "12:30", end: "14:30", price: 10, label: "Public Skate" },
+        { start: "19:30", end: "22:00", price: 10, label: "Adult Skate (18+)" }, // normal Monday session
+      ],
+    },
+    "2027-03-30": {
+      sessions: [{ start: "12:30", end: "14:30", price: 10, label: "Public Skate" }],
+    },
+    "2027-03-31": {
+      sessions: [{ start: "12:30", end: "14:30", price: 10, label: "Public Skate" }],
+    },
+    "2027-04-01": {
+      sessions: [
+        { start: "10:00", end: "12:00", price: 8, label: "Public Skate" }, // normal Thursday morning session
+        { start: "12:30", end: "14:30", price: 10, label: "Public Skate" },
+        { start: "19:00", end: "21:00", price: 8, label: "Christian Music" }, // normal Thursday evening session
+      ],
+    },
+    "2027-04-02": {
+      sessions: [
+        { start: "12:30", end: "14:30", price: 10, label: "Public Skate" },
+        { start: "20:00", end: "22:30", price: 11, label: "Public Skate" }, // normal Friday session
+      ],
+    },
   };
 
   function pad(n) {
