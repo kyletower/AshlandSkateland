@@ -1,0 +1,36 @@
+name: Sync Square menu prices
+
+on:
+  schedule:
+    - cron: "17 * * * *" # hourly, offset from the hour to avoid GitHub's peak-minute delays
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch current prices from Square
+        env:
+          SQUARE_PROD_ACCESS_TOKEN: ${{ secrets.SQUARE_PROD_ACCESS_TOKEN }}
+        run: node scripts/sync-square-menu-prices.mjs
+
+      - name: Commit menu-prices.json if it changed
+        run: |
+          if git diff --quiet -- menu-prices.json; then
+            echo "No price changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add menu-prices.json
+          git commit -m "Sync menu prices from Square"
+          git push

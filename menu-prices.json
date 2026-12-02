@@ -1,0 +1,487 @@
+{
+  "Public Skate Admission": {
+    "$5": 5,
+    "$6": 6,
+    "$7": 7,
+    "$8": 8,
+    "$9": 9,
+    "$10": 10,
+    "$11": 11
+  },
+  "Parent/Spectator Pass (Max 1 Per Order)": {
+    "Regular": 0
+  },
+  "Skate Rental": {
+    "Quad Skate": 5,
+    "Inline Skate": 5
+  },
+  "Skate Mate": {
+    "Regular": 5
+  },
+  "Pepsi": {
+    "Medium (16 oz)": 2.5,
+    "Large (24 oz)": 3
+  },
+  "Mountain Dew": {
+    "Medium (16 oz)": 2.5,
+    "Large (24 oz)": 3
+  },
+  "Gatorade": {
+    "Medium (16 oz)": 2.5,
+    "Large (24 oz)": 3
+  },
+  "Dr Pepper": {
+    "Medium (16 oz)": 2.5,
+    "Large (24 oz)": 3
+  },
+  "Diet Pepsi": {
+    "Medium (16 oz)": 2.5,
+    "Large (24 oz)": 3
+  },
+  "Starry Lemon Lime Lemonade": {
+    "Medium (16 oz)": 2.5,
+    "Large (24 oz)": 3
+  },
+  "Orange Dream Bar": {
+    "Regular": 2.5
+  },
+  "Ice Cream Sandwich": {
+    "Regular": 3.5
+  },
+  "Vanilla Cone": {
+    "Regular": 3.5
+  },
+  "Chocolate Eclair": {
+    "Regular": 3.5
+  },
+  "Bomb Pop": {
+    "Regular": 3.5
+  },
+  "Strawberry Eclair": {
+    "Regular": 3.5
+  },
+  "Pizza Slice - Cheese": {
+    "Regular": 3
+  },
+  "Pizza - Whole Cheese": {
+    "Regular": 12.5
+  },
+  "Jumbo Beef Hotdog": {
+    "Regular": 3
+  },
+  "Pretzel - Large": {
+    "Plain": 4,
+    "Salt": 4,
+    "Cinnamon": 4
+  },
+  "Popcorn": {
+    "Bag": 1.5,
+    "Tub": 3
+  },
+  "Socks": {
+    "White": 3,
+    "Short Colored": 4.5,
+    "Knee High": 5.5,
+    "Adult Tall with Skates": 5
+  },
+  "Tropicana Pink Lemonade": {
+    "Medium (16 oz)": 2.5,
+    "Large (24 oz)": 3
+  },
+  "General Skate Lesson": {
+    "Beginner": 15,
+    "Intermediate": 15,
+    "Advanced": 15
+  },
+  "Speed Skate Lesson": {
+    "Beginner": 7,
+    "Intermediate": 7,
+    "Advanced": 7
+  },
+  "Speed Club Monthly Dues": {
+    "Regular": 50
+  },
+  "Cup of Ice or Water": {
+    "Regular": 0.5
+  },
+  "Sweet Tea": {
+    "Regular": 3
+  },
+  "Monster Energy Drink Zero Ultra": {
+    "Regular": 4
+  },
+  "Unsweetened Pure Leaf Tea": {
+    "Regular": 3
+  },
+  "Public Party Admissions (10)": {
+    "Regular": 150
+  },
+  "Public Party Skate Rentals (10)": {
+    "Regular": 30
+  },
+  "Public Party Food (10 Drinks + 1 Tub of Popcorn)": {
+    "Regular": 20
+  },
+  "Extra Public Party Admission": {
+    "Regular": 11
+  },
+  "Extra Public Party Skate Rental": {
+    "Regular": 1
+  },
+  "Extra Public Party Food (Drink + Popcorn)": {
+    "Regular": 1
+  },
+  "Private Party Admissions (10)": {
+    "Regular": 200
+  },
+  "Private Party Skate Rentals (10)": {
+    "Regular": 50
+  },
+  "Private Party Food (Whole Pizza, Bucket of Popcorn, Pitcher of Soda)": {
+    "Regular": 25
+  },
+  "Extra Private Party Admission": {
+    "Regular": 15
+  },
+  "Extra Private Party Food": {
+    "Regular": 1
+  },
+  "Extra Private Party Skate Rental": {
+    "Regular": 1
+  },
+  "Private Building Rental Admissions": {
+    "Up to 25 Guests": 400,
+    "Up to 50 Guests": 475,
+    "Up to 75 Guests": 550,
+    "Up to 100 Guests": 625,
+    "Up to 150 Guests": 775,
+    "Up to 200 Guests": 925,
+    "Up to 300 Guests": 1225,
+    "Up to 400 Guests": 1525,
+    "Up to 500 Guests": 1825,
+    "Up to 600 Guests": 2125,
+    "Up to 700 Guests": 2425
+  },
+  "Pickle": {
+    "Regular": 1.25
+  },
+  "Pickle Shooter": {
+    "Regular": 0.5
+  },
+  "Fla-Vor-Ice (Freeze Pop)": {
+    "Regular": 0.5
+  },
+  "Extra Birthday Shirt": {
+    "Regular": 8.5
+  },
+  "Pitcher": {
+    "Regular": 5
+  },
+  "Efrutti Sour Lunch Bag": {
+    "Regular": 3.5
+  },
+  "Rainbow Sherbet Cool Tubes": {
+    "Regular": 3.5
+  },
+  "Efrutti Lunch Bag Original": {
+    "Regular": 3.5
+  },
+  "Capybara Plush Toy": {
+    "Regular": 5.25
+  },
+  "Fish Plush Toy": {
+    "Regular": 5.25
+  },
+  "Barney Baloon": {
+    "Regular": 1
+  },
+  "Spinner Mood Ring": {
+    "Regular": 3.25
+  },
+  "Nerds Gummy Clusters Rainbow Share Pouch": {
+    "Regular": 3.5
+  },
+  "Starburst Original": {
+    "Regular": 2.25
+  },
+  "Airheads Xtremes Rainbow Berry": {
+    "Regular": 2
+  },
+  "Oreo 6-Pack": {
+    "Regular": 1.75
+  },
+  "Micro Squish Ducky": {
+    "Regular": 1
+  },
+  "Cheez-It Cheddar Jack": {
+    "Regular": 1.25
+  },
+  "Cheez-It Extra Toasty": {
+    "Regular": 1.25
+  },
+  "Light Up! Puffer Soccer Ball": {
+    "Regular": 11
+  },
+  "Squishy-Ishies Axolotl": {
+    "Regular": 8.5
+  },
+  "Flashing Mouth": {
+    "Regular": 6
+  },
+  "Airheads": {
+    "Regular": 1
+  },
+  "Gushers": {
+    "Regular": 1
+  },
+  "Fruit Roll-Ups": {
+    "Regular": 1
+  },
+  "Fruit by the Foot": {
+    "Regular": 1
+  },
+  "Blister Pads": {
+    "Regular": 0.75
+  },
+  "Slim Jim Original": {
+    "Regular": 0.75
+  },
+  "Sure Grip Skates": {
+    "Regular": 169.58
+  },
+  "Pixie Stix": {
+    "Regular": 0.25
+  },
+  "Caramel Creme": {
+    "Regular": 0.25
+  },
+  "Tootsie Roll": {
+    "Regular": 0.05
+  },
+  "York Peppermint": {
+    "Regular": 0.25
+  },
+  "Glowstick": {
+    "Regular": 1
+  },
+  "Squishy Duck": {
+    "Regular": 1
+  },
+  "Skates": {
+    "Regular": 159.99
+  },
+  "Private Party Booking": {
+    "Regular (1.5 hours total)": 275,
+    "Extended (2 hours total)": 350
+  },
+  "Public Party Session": {
+    "Regular": 200
+  },
+  "Public Party Booking Deposit": {
+    "Regular": 100
+  },
+  "Private Fundraiser": {
+    "Regular": 375
+  },
+  "Private Building Rental": {
+    "Up to 25 Guests": 400,
+    "Up to 50 Guests": 475,
+    "Up to 75 Guests": 550,
+    "Up to 100 Guests": 625,
+    "Up to 200 Guests": 700
+  },
+  "Pizza Slice - Pepperoni": {
+    "Regular": 3
+  },
+  "Pizza - Whole Pepperoni": {
+    "Regular": 12.5
+  },
+  "Private Party Extra +30 Minutes": {
+    "Regular": 75
+  },
+  "Tour Code 9 Inline Hockey Skates": {
+    "Regular": 75
+  },
+  "Bottled Water": {
+    "Regular": 2
+  },
+  "Facility Floor Rental - Speed Team Building Rental (12-Month Contract Pricing)": {
+    "Regular": 580
+  },
+  "Speed Team Building Rental (Month-to-Month Contract Pricing)": {
+    "Regular": 680
+  },
+  "Coke (12-oz Can)": {
+    "Regular": 2.5
+  },
+  "A&W Root Beer (12-oz Can)": {
+    "Regular": 2.5
+  },
+  "Gatorade Fruit Punch (12 oz Small)": {
+    "Regular": 3.5
+  },
+  "Gatorade Cool Blue (12 oz Small)": {
+    "Regular": 3.5
+  },
+  "Dr Pepper (12-oz Can)": {
+    "Regular": 2.5
+  },
+  "Cherry Coke (12-oz Can)": {
+    "Regular": 2.5
+  },
+  "Celsius Peach Vibe": {
+    "Regular": 3.5
+  },
+  "Celsius Tropical Vibe": {
+    "Regular": 3.5
+  },
+  "Celsius Arctic Vibe": {
+    "Regular": 3.5
+  },
+  "Alani Strawberry Sunrise": {
+    "Regular": 4
+  },
+  "Fanta Orange (12-oz Can)": {
+    "Regular": 2.5
+  },
+  "Alani Cotton Candy": {
+    "Regular": 4
+  },
+  "Alani Sherbet Swirl": {
+    "Regular": 4
+  },
+  "Diet Coke (12-oz Can)": {
+    "Regular": 2.5
+  },
+  "Coke Zero (12-oz Can)": {
+    "Regular": 2.5
+  },
+  "Pop-Tart Frosted Brown Sugar Cinnamon": {
+    "Regular": 3.5
+  },
+  "Pop-Tart Frosted Blueberry": {
+    "Regular": 3.5
+  },
+  "Pop-Tart Frosted Cookies & Creme": {
+    "Regular": 3.5
+  },
+  "Pop-Tart Frosted Strawberry": {
+    "Regular": 3.5
+  },
+  "Spirit Night": {
+    "Regular": 375
+  },
+  "Capri Sun - Fruit Punch": {
+    "Regular": 3
+  },
+  "Pretzel - Medium": {
+    "Regular": 3
+  },
+  "Alani Orange Kiss": {
+    "Regular": 4
+  },
+  "Alani Cherry Twist": {
+    "Regular": 4
+  },
+  "Alani Pink Slush": {
+    "Regular": 4
+  },
+  "Starry Lemon Lime (12-oz Can)": {
+    "Regular": 2.5
+  },
+  "Chicken Nuggets": {
+    "5-Count": 5.25,
+    "8-Count": 7.5,
+    "12-Count": 11
+  },
+  "Chicken Tender Strips": {
+    "2-Count": 6,
+    "3-Count": 8.5,
+    "4-Count": 11.25,
+    "10-Count": 26
+  },
+  "Chipwich Chocolate Chip Cookie Ice Cream Sandwich": {
+    "Regular": 5.25
+  },
+  "Field Trip Admission": {
+    "Regular": 10
+  },
+  "Facility Floor Rental - Figure Skate Team": {
+    "Regular": 1800
+  },
+  "Mountain Dew Baja Blast (12-oz Can)": {
+    "Regular": 2.5
+  },
+  "Yard Sale Spot": {
+    "Regular": 25
+  },
+  "Gatorade Cool Blue (20 oz Large)": {
+    "Regular": 4.5
+  },
+  "Gatorade Fruit Punch (20 oz Large)": {
+    "Regular": 4.5
+  },
+  "Gatorade Glacier Cherry (20 oz Large)": {
+    "Regular": 4.5
+  },
+  "Field Trip Skate Rental": {
+    "Regular": 0
+  },
+  "Field Trip Spectator": {
+    "Regular": 5
+  },
+  "Off-Peak Hourly Facility Usage": {
+    "Regular": 25
+  },
+  "Fundraiser Admission": {
+    "$10.00": 10,
+    "$20.00": 20,
+    "$50.00": 50,
+    "$100.00": 100
+  },
+  "Sprite (12-oz Can)": {
+    "Regular": 2.5
+  },
+  "Vampire’s Kiss": {
+    "Regular": 3
+  },
+  "Monster Meltdown": {
+    "Regular": 3
+  },
+  "Monster Mash Brownies": {
+    "Regular": 3
+  },
+  "Ginger Ale  (12-oz Can)": {
+    "Regular": 2.5
+  },
+  "Mountain Dew (12-oz Can)": {
+    "Regular": 2.5
+  },
+  "Toe Stop": {
+    "Regular": 15
+  },
+  "Cookies N' Creme Ice Cream Bar": {
+    "Regular": 4
+  },
+  "Bomb Pop Nerds": {
+    "Regular": 4
+  },
+  "King Size Cone Bunny Tracks": {
+    "Regular": 4
+  },
+  "$4 Skate Rental": {
+    "Regular": 4
+  },
+  "Soda Field Trip": {
+    "Regular": 2.5
+  },
+  "Gift Certificate ": {
+    "Regular": 50
+  },
+  "Alani Mini": {
+    "Regular": 3.5
+  },
+  "Gatorade Glacier Cherry (12 oz Small)": {
+    "Regular": 3.5
+  }
+}
