@@ -79,8 +79,10 @@ var SKATE_SCHEDULE = (function () {
       sessions: [{ start: "12:30", end: "14:30", price: 10, label: "Public Skate" }],
     },
     "2026-12-31": {
+      // Normal Thursday morning session (10:00-12:00) cancelled 2026-12-10 -- removed
+      // entirely rather than shown as closed/reserved, matching the booking API's
+      // schedule override for the same date.
       sessions: [
-        { start: "10:00", end: "12:00", price: 8, label: "Public Skate" }, // normal Thursday morning session
         { start: "12:30", end: "14:30", price: 10, label: "Public Skate" },
         { start: "20:00", end: "01:00", price: 20, label: "New Year's Eve Skate", special: true },
       ],
