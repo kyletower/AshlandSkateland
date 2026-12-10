@@ -98,10 +98,9 @@ var SKATE_SCHEDULE = (function () {
     // is otherwise open as usual (Hanover County Public Schools' spring
     // break week).
     "2027-03-29": {
-      sessions: [
-        { start: "12:30", end: "14:30", price: 10, label: "Public Skate" },
-        { start: "19:30", end: "22:00", price: 10, label: "Adult Skate (18+)" }, // normal Monday session
-      ],
+      // Adult Skate moved to Sunday as of 2027-01-01 -- Monday has no normal session
+      // to carry forward here anymore, just the spring-break midday addition.
+      sessions: [{ start: "12:30", end: "14:30", price: 10, label: "Public Skate" }],
     },
     "2027-03-30": {
       sessions: [{ start: "12:30", end: "14:30", price: 10, label: "Public Skate" }],
@@ -132,17 +131,33 @@ var SKATE_SCHEDULE = (function () {
     return year + "-" + pad(month + 1) + "-" + pad(day);
   }
 
+  // Adult Skate (18+) moves from Monday 7:30-10:00 PM to Sunday 8:00-10:30 PM,
+  // effective 2027-01-01 (decided 2026-12-10) -- matches the same cutover in
+  // ashlandskateland-booking-api's lib/schedule.ts. WEEKLY_SCHEDULE above stays the
+  // pre-move source of truth (still correct for dates before the cutover); this is
+  // the one place that diverges from it for dates on/after the cutover.
+  var ADULT_SKATE_MOVES_TO_SUNDAY_DATE = "2027-01-01";
+  var SUNDAY_SESSIONS_FROM_2027 = WEEKLY_SCHEDULE[0].concat([
+    { start: "20:00", end: "22:30", price: 10, label: "Adult Skate (18+)" },
+  ]);
+
   /** Returns either { closed, reason, note, icon } or { sessions }. `month`
    * is 0-indexed, matching Date's own convention. */
   function sessionsForDate(year, month, day) {
-    var override = OVERRIDES[dateKey(year, month, day)];
+    var key = dateKey(year, month, day);
+    var override = OVERRIDES[key];
     if (override && override.closed) {
       return { closed: true, reason: override.reason, note: override.note, icon: override.icon };
     }
     if (override && override.sessions) {
       return { sessions: override.sessions };
     }
-    return { sessions: WEEKLY_SCHEDULE[new Date(year, month, day).getDay()] };
+    var dayOfWeek = new Date(year, month, day).getDay();
+    if (key >= ADULT_SKATE_MOVES_TO_SUNDAY_DATE) {
+      if (dayOfWeek === 0) return { sessions: SUNDAY_SESSIONS_FROM_2027 };
+      if (dayOfWeek === 1) return { sessions: [] };
+    }
+    return { sessions: WEEKLY_SCHEDULE[dayOfWeek] };
   }
 
   return {
