@@ -129,6 +129,45 @@
         --neon-pink: #d6336c;
         --border-color: #333333;
       }
+
+      /* Gift card promo banner — shared markup/styling/behavior across index.html,
+         calendar/, book/, menu/, and learn-to-skate/ (not the menu-left/menu-right TV
+         casting boards, which nobody is there to click through). */
+      .gift-card-banner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.4rem 0.75rem;
+        padding: 0.6rem 2.5rem;
+        background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+        color: #111;
+        font-weight: 700;
+        text-align: center;
+        position: relative;
+        font-size: 0.95rem;
+      }
+      .gift-card-banner a {
+        color: #111;
+        text-decoration: underline;
+      }
+      .gift-card-banner-close {
+        position: absolute;
+        right: 0.6rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #111;
+        font-size: 1.3rem;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0.25rem;
+      }
+      .gift-card-banner.hidden {
+        display: none;
+      }
+
       * {
         box-sizing: border-box;
         margin: 0;
@@ -388,6 +427,41 @@
     </style>
   </head>
   <body>
+    <div id="gift-card-banner" class="gift-card-banner">
+      <span
+        >🎁 Give the Gift of Skating —
+        <a
+          href="https://app.squareup.com/gift/MLDGBM5QMY48H/order"
+          target="_blank"
+          rel="noopener"
+          >Buy a Gift Card</a
+        ></span
+      >
+      <button type="button" class="gift-card-banner-close" aria-label="Dismiss">
+        &times;
+      </button>
+    </div>
+    <script>
+      (function () {
+        var KEY = "giftCardBannerDismissedUntil";
+        var banner = document.getElementById("gift-card-banner");
+        if (!banner) return;
+        try {
+          var dismissedUntil = localStorage.getItem(KEY);
+          if (dismissedUntil && Date.now() < Number(dismissedUntil)) {
+            banner.classList.add("hidden");
+          }
+        } catch (e) {}
+        var closeBtn = banner.querySelector(".gift-card-banner-close");
+        closeBtn.addEventListener("click", function () {
+          banner.classList.add("hidden");
+          try {
+            // Re-show after 14 days rather than hiding it forever on one dismissal.
+            localStorage.setItem(KEY, String(Date.now() + 1000 * 60 * 60 * 24 * 14));
+          } catch (e) {}
+        });
+      })();
+    </script>
     <header>
       <span class="brand">Ashland Skateland</span>
       <nav class="back-nav">
