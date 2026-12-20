@@ -661,8 +661,8 @@
           <label>Phone number
             <input type="tel" id="f-customer-phone" required />
           </label>
-          <label>Email (optional)
-            <input type="email" id="f-customer-email" />
+          <label>Email
+            <input type="email" id="f-customer-email" required />
           </label>
           <div class="conditional-fields" id="fields-guest-count">
             <label id="field-skater-guest-count-wrap">Estimated skater guest count
@@ -1208,7 +1208,7 @@
           box.className = "confirmation-box";
           box.innerHTML =
             "<h3>You're almost booked!</h3>" +
-            "<p>We're sending an invoice to the email/phone you provided now. A 50% deposit secures your spot — " +
+            "<p>We're sending an invoice to the email you provided now. A 50% deposit secures your spot — " +
             "the rest is due on the day of your event.</p>" +
             "<p style=\"margin-top:1rem\">Questions? Call or text <a href=\"tel:8047986550\" style=\"color:var(--neon-cyan)\">804-798-6550</a>.</p>";
         }
