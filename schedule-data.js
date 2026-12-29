@@ -97,6 +97,17 @@ var SKATE_SCHEDULE = (function () {
       ],
     },
 
+    // Saturday evening public skate (8:00-10:30 PM) is bought out for a
+    // private event; replaced with the buyout's own block instead of the
+    // normal session. The two earlier Saturday sessions are unaffected.
+    "2027-01-16": {
+      sessions: [
+        { start: "10:30", end: "12:30", price: 9, label: "Public Skate" }, // normal Saturday session
+        { start: "14:00", end: "16:30", price: 10, label: "Public Skate" }, // normal Saturday session
+        { start: "22:00", end: "01:00", label: "Private Event (Buyout)", special: true },
+      ],
+    },
+
     // Spring break 2027: added a midday public session on the days the rink
     // is otherwise open as usual (Hanover County Public Schools' spring
     // break week).
