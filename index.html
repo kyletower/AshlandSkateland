@@ -535,7 +535,10 @@
           banner.classList.add("hidden");
           try {
             // Re-show after 14 days rather than hiding it forever on one dismissal.
-            localStorage.setItem(KEY, String(Date.now() + 1000 * 60 * 60 * 24 * 14));
+            localStorage.setItem(
+              KEY,
+              String(Date.now() + 1000 * 60 * 60 * 24 * 14),
+            );
           } catch (e) {}
         });
       })();
@@ -734,9 +737,9 @@
             </div>
             <ul class="feature-list">
               <li>
-                Ideal for birthday parties, family reunions, end-of-season
-                sports banquets, churches, youth groups, corporate outings, and
-                other private groups
+                Ideal for school field trips, birthday parties, family reunions,
+                end-of-season sports banquets, churches, youth groups, corporate
+                outings, and other private groups
               </li>
               <li>
                 Price covers admission; skate rental and food are not included
@@ -793,17 +796,15 @@
             </div>
             <ul class="feature-list">
               <li>
-                Ideal for school PTAs, Boy Scout and Girl Scout troops,
-                American Heritage Girls, youth sports leagues, and other
-                non-profits
+                Ideal for school PTAs, Boy Scout and Girl Scout troops, American
+                Heritage Girls, youth sports leagues, and other non-profits
               </li>
               <li>
                 Your group raises 80% of admission revenue above the $375
                 building rental fee
               </li>
               <li>
-                Set your admission price; skate rental and food are not
-                included
+                Set your admission price; skate rental and food are not included
               </li>
             </ul>
             <div class="slider-row">
@@ -836,7 +837,11 @@
             <div class="stat-grid" style="grid-template-columns: 1fr">
               <div>
                 <div class="stat-label">Your Group Raises (Estimate)</div>
-                <div class="stat-value" id="fund-raised" style="font-size: 2rem">
+                <div
+                  class="stat-value"
+                  id="fund-raised"
+                  style="font-size: 2rem"
+                >
                   $500
                 </div>
               </div>
@@ -880,10 +885,13 @@
             </p>
           </div>
           <p style="margin-bottom: 1.5rem">
-            Six progressive levels, drop-in with no advance registration, rental skates and the public session
-            included. From first-time beginners to our competitive figure skating team.
+            Six progressive levels, drop-in with no advance registration, rental
+            skates and the public session included. From first-time beginners to
+            our competitive figure skating team.
           </p>
-          <a class="btn" href="/learn-to-skate/">See Levels, Schedule &amp; Coaches</a>
+          <a class="btn" href="/learn-to-skate/"
+            >See Levels, Schedule &amp; Coaches</a
+          >
         </div>
       </section>
 
@@ -1051,10 +1059,22 @@
             var start = atTime(d, sess.start);
             var end = atTime(d, sess.end);
             if (offset === 0 && now >= start && now < end) {
-              return { type: "open", session: sess, start: start, end: end, dayOffset: 0 };
+              return {
+                type: "open",
+                session: sess,
+                start: start,
+                end: end,
+                dayOffset: 0,
+              };
             }
             if (start > now) {
-              return { type: "upcoming", session: sess, start: start, end: end, dayOffset: offset };
+              return {
+                type: "upcoming",
+                session: sess,
+                start: start,
+                end: end,
+                dayOffset: offset,
+              };
             }
           }
         }
@@ -1100,7 +1120,10 @@
           today.getDate(),
         );
         document.querySelectorAll("#schedule tbody tr").forEach(function (row) {
-          row.classList.toggle("current-day", row.getAttribute("data-date") === todayKey);
+          row.classList.toggle(
+            "current-day",
+            row.getAttribute("data-date") === todayKey,
+          );
         });
       }
 
@@ -1132,16 +1155,29 @@
         for (var i = 0; i < 7; i++) {
           var d = new Date(startOfWeek);
           d.setDate(startOfWeek.getDate() + i);
-          var dayKey = SKATE_SCHEDULE.dateKey(d.getFullYear(), d.getMonth(), d.getDate());
-          var info = SKATE_SCHEDULE.sessionsForDate(d.getFullYear(), d.getMonth(), d.getDate());
+          var dayKey = SKATE_SCHEDULE.dateKey(
+            d.getFullYear(),
+            d.getMonth(),
+            d.getDate(),
+          );
+          var info = SKATE_SCHEDULE.sessionsForDate(
+            d.getFullYear(),
+            d.getMonth(),
+            d.getDate(),
+          );
 
           if (info.closed) {
             var closedRow = document.createElement("tr");
             closedRow.className = "day-end";
             closedRow.setAttribute("data-date", dayKey);
             closedRow.innerHTML =
-              '<td class="day-label"><strong>' + DOW_NAMES[i] + "</strong></td>" +
-              "<td>" + (info.icon ? info.icon + " " : "") + info.reason + " — RINK CLOSED</td>" +
+              '<td class="day-label"><strong>' +
+              DOW_NAMES[i] +
+              "</strong></td>" +
+              "<td>" +
+              (info.icon ? info.icon + " " : "") +
+              info.reason +
+              " — RINK CLOSED</td>" +
               "<td>—</td>";
             tbody.appendChild(closedRow);
             continue;
@@ -1153,7 +1189,9 @@
             emptyRow.className = "day-end";
             emptyRow.setAttribute("data-date", dayKey);
             emptyRow.innerHTML =
-              '<td class="day-label"><strong>' + DOW_NAMES[i] + "</strong></td>" +
+              '<td class="day-label"><strong>' +
+              DOW_NAMES[i] +
+              "</strong></td>" +
               '<td><a href="/book/" class="btn">Book Your Private Event</a></td>' +
               "<td>—</td>";
             tbody.appendChild(emptyRow);
@@ -1166,12 +1204,24 @@
             row.setAttribute("data-date", dayKey);
             var labelCell =
               idx === 0
-                ? '<td rowspan="' + sessions.length + '" class="day-label"><strong>' + DOW_NAMES[i] + "</strong></td>"
+                ? '<td rowspan="' +
+                  sessions.length +
+                  '" class="day-label"><strong>' +
+                  DOW_NAMES[i] +
+                  "</strong></td>"
                 : "";
             row.innerHTML =
               labelCell +
-              "<td>" + s.label + " (" + formatTime12FromHHMM(s.start) + " – " + formatTime12FromHHMM(s.end) + ")</td>" +
-              "<td>" + (s.price != null ? "$" + s.price : "—") + "</td>";
+              "<td>" +
+              s.label +
+              " (" +
+              formatTime12FromHHMM(s.start) +
+              " – " +
+              formatTime12FromHHMM(s.end) +
+              ")</td>" +
+              "<td>" +
+              (s.price != null ? "$" + s.price : "—") +
+              "</td>";
             tbody.appendChild(row);
           });
         }
