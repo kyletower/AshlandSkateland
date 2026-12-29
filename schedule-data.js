@@ -91,7 +91,10 @@ var SKATE_SCHEDULE = (function () {
     // range) — included here so January's calendar/home-page data starts
     // from the same source once that month rolls over.
     "2027-01-01": {
-      sessions: [{ start: "12:30", end: "14:30", price: 10, label: "Public Skate" }],
+      sessions: [
+        { start: "12:30", end: "14:30", price: 10, label: "Public Skate" },
+        { start: "20:00", end: "22:30", price: 11, label: "Public Skate" }, // normal Friday session
+      ],
     },
 
     // Spring break 2027: added a midday public session on the days the rink
