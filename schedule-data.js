@@ -108,6 +108,13 @@ var SKATE_SCHEDULE = (function () {
       ],
     },
 
+    // MLK Jr. Day (Monday) 2027: added midday public session. Monday has no
+    // normal session to carry forward (Adult Skate moved to Sunday as of
+    // 2027-01-01), so this is the only session that day.
+    "2027-01-18": {
+      sessions: [{ start: "12:30", end: "14:30", price: 10, label: "Public Skate" }],
+    },
+
     // Spring break 2027: added a midday public session on the days the rink
     // is otherwise open as usual (Hanover County Public Schools' spring
     // break week).
